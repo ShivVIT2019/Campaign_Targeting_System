@@ -180,6 +180,19 @@ function App() {
     <div className="app">
       <div className="bg-animation"></div>
       <div className="grain-overlay"></div>
+      <div className="cold-start-notice" style={{
+        background: "#fef3c7",
+        color: "#92400e",
+        padding: "0.55rem 1rem",
+        textAlign: "center",
+        fontSize: "0.85rem",
+        borderBottom: "1px solid #f59e0b",
+        position: "relative",
+        zIndex: 10,
+      }}>
+        Heads up: the first request may take about a minute while the free backend wakes up. Everything after that is quick.
+      </div>
+
 
       <header className="app-header">
         <div className="header-icon">🎯</div>

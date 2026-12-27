@@ -1,8 +1,10 @@
 # 🎯 AI-Powered Campaign Targeting System
 
-An end-to-end machine learning system that predicts online shopper purchase probability to enable data-driven campaign targeting. Random Forest classifier trained on the UCI Online Shoppers dataset (12,330 sessions, 17 features), with a Gemini + ChromaDB retrieval assistant over the campaign analytics.
+An end-to-end machine learning system that predicts online shopper purchase probability to enable data-driven campaign targeting. Random Forest classifier trained on the UCI Online Shoppers dataset (12,330 sessions, 17 features), with a Nebius Token Factory + ChromaDB retrieval assistant over the campaign analytics.
 
 **Live Demo:** [shivvit2019.github.io/Campaign_Targeting_System](https://shivvit2019.github.io/Campaign_Targeting_System/)
+
+> **Heads up on first load:** the backend runs on Render's free tier and spins down after 15 minutes of inactivity. The first request after it has been idle takes about a minute to wake up. Everything after that is fast.
 
 ---
 
@@ -36,7 +38,7 @@ Each prediction includes real-time market intelligence pulled live from the web 
 - **Batch predictions** — upload a CSV and score thousands of visitors at once
 - **A/B Test Simulator** — compare ML targeting vs random selection vs target-all strategies
 - **Live Metrics Dashboard** — track prediction volume, targeting rate, and confidence distribution in real time
-- **AI Assistant** — Gemini-powered RAG chatbot answers questions about the model, features, and results
+- **AI Assistant** — Nebius Token Factory-backed RAG chatbot answers questions about the model, features, and results
 - **Vector RAG** — ChromaDB + sentence-transformers (all-MiniLM-L6-v2) for semantic retrieval
 - **RAG Evaluation** — ROUGE-L and cosine similarity scoring across 20 test questions
 - **Intent Classification** — DistilBERT fine-tuned with LoRA/PEFT on campaign intent queries
@@ -51,7 +53,7 @@ Each prediction includes real-time market intelligence pulled live from the web 
 - **ChromaDB** — vector database for semantic retrieval
 - **sentence-transformers** (`all-MiniLM-L6-v2`) — embedding model for RAG
 - **Tavily Python SDK** — real-time market context enrichment
-- **Google Gemini** (`gemini-1.5-flash`) — AI assistant via RAG
+- **Nebius Token Factory** (`openai/gpt-oss-120b`) — AI assistant via RAG
 - **Deployed on Google Cloud**
 
 ### ML / Evaluation
@@ -102,7 +104,7 @@ Campaign_Targeting_System/
 | GET | `/metrics` | Model performance metrics |
 | GET | `/live-metrics` | Real-time prediction stats |
 | GET | `/history` | Recent prediction history |
-| POST | `/chat` | AI assistant (Gemini + Vector RAG) |
+| POST | `/chat` | AI assistant (Nebius + Vector RAG) |
 
 ---
 
@@ -187,8 +189,8 @@ On startup, 20 campaign knowledge chunks are embedded using `all-MiniLM-L6-v2` a
 
 1. The question is embedded with the same model
 2. ChromaDB retrieves the top-4 most semantically similar chunks
-3. Retrieved context is passed to Gemini with a grounded prompt
-4. Gemini generates a factual, context-bound answer
+3. Retrieved context is passed to the Nebius-served LLM with a grounded prompt
+4. The LLM generates a factual, context-bound answer
 
 ---
 
