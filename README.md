@@ -8,6 +8,27 @@ An end-to-end machine learning system that predicts online shopper purchase prob
 
 ---
 
+## Recent changes (Dec 2026)
+
+A short record of the latest deployment work on this project.
+
+### What changed
+
+- **Swapped the RAG assistant's LLM from Google Gemini to Nebius Token Factory.** Four lines in `backend/rag_engine.py` using the OpenAI-compatible SDK. The retrieval layer, prompt builder, and tool layer stayed the same. Cost per query dropped to roughly $0.0002.
+- **Replaced `sentence-transformers` + `torch` with `fastembed` (ONNX).** The Docker image dropped from around 500 MB to around 70 MB. ChromaDB vector dimensions (384) stayed the same, so no index migration was needed.
+- **Rehosted on free infrastructure.** FastAPI backend on Render's free tier, React frontend on GitHub Pages.
+- **Added a lightweight `/ping` endpoint** that returns `{"ok": true}` without touching the model, the vector store, or Nebius. A free cron (cron-job.org) hits it every 10 minutes between 8am and 10pm Eastern to keep the Render free instance warm during active hours. Will be turned off once this is no longer needed as a demo.
+
+### Where to read the details
+
+- `.nebius/NEBIUS_SWAP.md` — before / after code for the Gemini to Nebius swap
+- `.nebius/JOURNEY.md` — a 2-minute log of the deployment choices (why HF Spaces was ruled out, why Render first OOM'd, how fastembed fixed it)
+
+---
+
+
+---
+
 ## What It Does
 
 Given a visitor's session behavior (pages viewed, time spent, traffic source, region, etc.), the system predicts whether they are likely to make a purchase and recommends whether to target them with an ad campaign.
