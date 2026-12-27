@@ -3,11 +3,15 @@
 import os
 import chromadb
 from sentence_transformers import SentenceTransformer
-import google.generativeai as genai
+from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+_nebius_client = OpenAI(
+    api_key=os.getenv("NEBIUS_API_KEY"),
+    base_url=os.getenv("NEBIUS_BASE_URL", "https://api.studio.nebius.ai/v1"),
+)
+_nebius_model = os.getenv("NEBIUS_MODEL", "openai/gpt-oss-120b")
 
 KNOWLEDGE_CHUNKS = [
     # General marketing concepts
@@ -46,7 +50,7 @@ print("Loading sentence transformer...")
 embedder = SentenceTransformer("all-MiniLM-L6-v2")
 
 # Initialize Gemini model once (FIX: was creating new instance per query)
-gemini_model = genai.GenerativeModel("gemini-2.5-flash")
+# model is now set via env; see _nebius_model above
 
 chroma_client = chromadb.Client()
 collection = chroma_client.get_or_create_collection(name="campaign_knowledge")
@@ -87,8 +91,11 @@ User Question: {user_question}
 Answer:"""
 
         # FIX: Reuse gemini_model instance instead of creating new one each time
-        response = gemini_model.generate_content(prompt)
-        return response.text.strip()
+        response = _nebius_client.chat.completions.create(
+            model=_nebius_model,
+            messages=[{'role': 'user', 'content': prompt}],
+        )
+        return response.choices[0].message.content.strip()
 
     except Exception as e:
         print(f"RAG query failed: {e}")
