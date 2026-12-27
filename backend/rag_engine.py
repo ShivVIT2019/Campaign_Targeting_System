@@ -2,7 +2,7 @@
 
 import os
 import chromadb
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -47,7 +47,7 @@ KNOWLEDGE_CHUNKS = [
 
 # ── Load models once at startup (not per-request) ────────────────────────────
 print("Loading sentence transformer...")
-embedder = SentenceTransformer("all-MiniLM-L6-v2")
+embedder = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
 
 # Initialize Gemini model once (FIX: was creating new instance per query)
 # model is now set via env; see _nebius_model above
@@ -57,7 +57,7 @@ collection = chroma_client.get_or_create_collection(name="campaign_knowledge")
 
 if collection.count() == 0:
     print("Building vector index...")
-    embeddings = embedder.encode(KNOWLEDGE_CHUNKS).tolist()
+    embeddings = [list(map(float, e)) for e in embedder.embed(KNOWLEDGE_CHUNKS)]
     collection.add(
         documents=KNOWLEDGE_CHUNKS,
         embeddings=embeddings,
@@ -74,7 +74,7 @@ def query_rag(user_question: str, top_k: int = 4) -> str:
     3. Generate answer using Gemini with retrieved context
     """
     try:
-        query_embedding = embedder.encode([user_question]).tolist()
+        query_embedding = [list(map(float, e)) for e in embedder.embed([user_question])]
         results = collection.query(query_embeddings=query_embedding, n_results=top_k)
         retrieved_chunks = results["documents"][0]
         context = "\n".join([f"- {chunk}" for chunk in retrieved_chunks])
