@@ -164,6 +164,14 @@ class ChatResponse(BaseModel):
 # ── Endpoints ──────────────────────────────────────────────────────────────
 
 
+@app.get("/ping")
+def ping():
+    """Lightweight keep-alive endpoint. No model, RAG, or vector touches.
+    Used by external cron (cron-job.org) to keep the free Render instance
+    warm during active hours."""
+    return {"ok": True}
+
+
 @app.get("/health", response_model=HealthResponse)
 def health():
     """Health check endpoint with metrics"""
