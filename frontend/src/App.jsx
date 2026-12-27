@@ -12,7 +12,7 @@ import "./cache-break.css";
 
 
 const API_URL = import.meta.env.PROD
-  ? "https://campaign-targeting-backend-727430679800.us-central1.run.app"
+  ? "https://campaign-targeting-system.onrender.com"
   : "http://localhost:8000";
 
 const BROWSER_OPTIONS = [
