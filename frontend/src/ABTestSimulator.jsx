@@ -28,7 +28,7 @@ function ABTestSimulator() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await axios.post(`${API_URL}/simulate-ab-test`, formData, {
+      const res = await axios.post(`${API_URL}/simulate-ab-test-synthetic`, formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
 

@@ -457,9 +457,9 @@ async def predict_batch(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=f"Batch prediction failed: {str(e)}")
 
 
-@app.post("/simulate-ab-test")
+@app.post("/simulate-ab-test-synthetic")
 async def simulate_ab_test(file: UploadFile = File(...)):
-    """A/B Test Simulator"""
+    """Self-consistency A/B simulator — uses the model's own predicted probabilities as the truth signal, NOT ground-truth labels. Shows ML-arm vs random-arm contact behavior on an uploaded CSV, but the "lift" here is a self-grade, not a label-graded metric. For ground-truth lift on the held-out test set (2.93x), see EVALUATION.md."""
     try:
         logger.info(f"A/B test simulation requested: {file.filename}")
         contents = await file.read()
